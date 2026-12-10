@@ -1,0 +1,123 @@
+{
+  "students": [],
+  "groups": [
+    {
+      "id": "g1796273255871",
+      "offerId": "dosa",
+      "name": "Aarav’s dinner crew",
+      "code": "KUTD6F",
+      "members": [
+        {
+          "name": "Aarav Sharma",
+          "quantity": 2
+        }
+      ],
+      "createdAt": "2026-12-03T04:47:35.872Z"
+    },
+    {
+      "id": "g1796273537803",
+      "offerId": "biryani",
+      "name": "Aarav’s dinner crew",
+      "code": "7RMKLA",
+      "members": [
+        {
+          "name": "Aarav Sharma",
+          "quantity": 1
+        }
+      ],
+      "createdAt": "2026-12-03T04:52:17.803Z"
+    },
+    {
+      "id": "g1796273864371",
+      "offerId": "biryani",
+      "name": "Aarav’s dinner crew",
+      "code": "Z17CT4",
+      "members": [
+        {
+          "name": "Aarav Sharma",
+          "quantity": 1
+        }
+      ],
+      "createdAt": "2026-12-03T04:57:44.371Z"
+    },
+    {
+      "id": "g1796273922218",
+      "offerId": "thali",
+      "name": "Aarav’s dinner crew",
+      "code": "A6FHIY",
+      "members": [
+        {
+          "name": "Aarav Sharma",
+          "quantity": 4
+        }
+      ],
+      "createdAt": "2026-12-03T04:58:42.218Z"
+    },
+    {
+      "id": "g1796273946670",
+      "offerId": "thali",
+      "name": "Aarav’s dinner crew",
+      "code": "DMVV3R",
+      "members": [
+        {
+          "name": "Aarav Sharma",
+          "quantity": 4
+        }
+      ],
+      "createdAt": "2026-12-03T04:59:06.670Z"
+    },
+    {
+      "id": "g1796278554815",
+      "offerId": "biryani",
+      "name": "Aarav's dinner crew",
+      "code": "6PMFGE",
+      "members": [
+        {
+          "name": "Aarav Sharma",
+          "quantity": 1
+        }
+      ],
+      "createdAt": "2026-12-03T06:15:54.815Z"
+    },
+    {
+      "id": "g1796278618766",
+      "offerId": "biryani",
+      "name": "Aarav's dinner crew",
+      "code": "9K7HIG",
+      "members": [
+        {
+          "name": "Aarav Sharma",
+          "quantity": 1
+        }
+      ],
+      "createdAt": "2026-12-03T06:16:58.767Z"
+    },
+    {
+      "id": "g1796278745815",
+      "offerId": "biryani",
+      "name": "Aarav's dinner crew",
+      "code": "DJ9KNR",
+      "members": [
+        {
+          "name": "Aarav Sharma",
+          "quantity": 1
+        }
+      ],
+      "createdAt": "2026-12-03T06:19:05.815Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "CB1796273819331",
+      "status": "confirmed · simulated",
+      "groupId": "g1796273537803",
+      "group": "Aarav’s dinner crew",
+      "offer": "Dum Biryani Feast",
+      "restaurant": "The Spice Route",
+      "count": 1,
+      "price": 120,
+      "total": 120
+    }
+  ],
+  "sessions": []
+}
