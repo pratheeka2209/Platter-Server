@@ -39,7 +39,7 @@ function initialDraft(item) {
 export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, onChanged }) {
   const [group, setGroup] = useState(null);
   const [restaurants, setRestaurants] = useState([]);
-  const [restaurantQuery, setRestaurantQuery] = useState('popular restaurants');
+  const [restaurantQuery, setRestaurantQuery] = useState('');
   const [selectedRestaurantId, setSelectedRestaurantId] = useState('');
   const [groupName, setGroupName] = useState('');
   const [dishQuery, setDishQuery] = useState('');
@@ -69,13 +69,18 @@ export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, 
     setBusy(true);
     setError('');
     try {
-      const results = await request(`/restaurants?q=${encodeURIComponent(restaurantQuery.trim() || 'popular restaurants')}`);
-      setRestaurants(results.filter(restaurant => restaurant.availabilityStatus === 'OPEN'));
-      setSelectedRestaurantId(current =>
-        results.some(restaurant => restaurant.id === current && restaurant.availabilityStatus === 'OPEN')
-          ? current
-          : results.find(restaurant => restaurant.availabilityStatus === 'OPEN')?.id || ''
-      );
+      const base = api.replace('/batchbite', '');
+      const response = await fetch(`${base}/nearby/restaurants`, { headers: { Authorization: `Bearer ${token}` } });
+      const data = await response.json().catch(() => []);
+      if (!response.ok) throw new Error(data.error || 'Could not load nearby restaurants.');
+      const query = restaurantQuery.trim().toLowerCase();
+      const results = (Array.isArray(data) ? data : [])
+        .filter(restaurant => !query || `${restaurant.name} ${restaurant.cuisine} ${restaurant.area} ${restaurant.address}`.toLowerCase().includes(query))
+        .map(restaurant => ({ ...restaurant, areaName: restaurant.area || 'Anna University, Chennai', availabilityStatus: 'LISTED', sourceType: 'indiarestros' }));
+      setRestaurants(results);
+      setSelectedRestaurantId(current => results.some(restaurant => restaurant.id === current)
+        ? current
+        : results[0]?.id || '');
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -107,9 +112,9 @@ export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, 
     setDrafts({});
     setError('');
     if (flow.groupId) {
-      loadGroup(`/batchbite/swiggy/groups/${encodeURIComponent(flow.groupId)}`);
+      loadGroup(`/swiggy/groups/${encodeURIComponent(flow.groupId)}`);
     } else if (flow.inviteCode) {
-      loadGroup(`/batchbite/swiggy/groups/invite/${encodeURIComponent(flow.inviteCode)}`);
+      loadGroup(`/swiggy/groups/invite/${encodeURIComponent(flow.inviteCode)}`);
     } else if (flow.create) {
       searchRestaurants();
     }
@@ -131,12 +136,13 @@ export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, 
     setError('');
     try {
       const restaurant = restaurants.find(item => item.id === selectedRestaurantId);
-      const created = await request('/batchbite/swiggy/groups', {
+      const created = await request('/swiggy/groups', {
         method: 'POST',
         body: JSON.stringify({
           name: groupName.trim(),
           restaurantId: selectedRestaurantId,
-          restaurantName: restaurant?.name
+          restaurantName: restaurant?.name,
+          sourceType: restaurant?.sourceType
         })
       });
       setGroup(created);
@@ -153,7 +159,7 @@ export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, 
     setBusy(true);
     setError('');
     try {
-      setGroup(await request(`/batchbite/swiggy/groups/${encodeURIComponent(group.id)}/join`, {
+      setGroup(await request(`/swiggy/groups/${encodeURIComponent(group.id)}/join`, {
         method: 'POST',
         body: JSON.stringify({})
       }));
@@ -172,7 +178,7 @@ export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, 
     setError('');
     try {
       const result = await request(
-        `/batchbite/swiggy/groups/${encodeURIComponent(group.id)}/menu?q=${encodeURIComponent(dishQuery.trim())}`
+        `/swiggy/groups/${encodeURIComponent(group.id)}/menu?q=${encodeURIComponent(dishQuery.trim())}`
       );
       setDishes(result.items);
     } catch (requestError) {
@@ -186,7 +192,7 @@ export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, 
     setBusy(true);
     setError('');
     try {
-      const updated = await request(`/batchbite/swiggy/groups/${encodeURIComponent(group.id)}/selections`, {
+      const updated = await request(`/swiggy/groups/${encodeURIComponent(group.id)}/selections`, {
         method: 'PUT',
         body: JSON.stringify({ items })
       });
@@ -248,7 +254,7 @@ export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, 
     setBusy(true);
     setError('');
     try {
-      setGroup(await request(`/batchbite/swiggy/groups/${encodeURIComponent(group.id)}/prepare-checkout`, {
+      setGroup(await request(`/swiggy/groups/${encodeURIComponent(group.id)}/prepare-checkout`, {
         method: 'POST',
         body: JSON.stringify({})
       }));
@@ -265,7 +271,7 @@ export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, 
     setBusy(true);
     setError('');
     try {
-      await request(`/batchbite/swiggy/groups/${encodeURIComponent(group.id)}/leave`, {
+      await request(`/swiggy/groups/${encodeURIComponent(group.id)}/leave`, {
         method: 'POST',
         body: JSON.stringify({})
       });
@@ -311,8 +317,7 @@ export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, 
             <h2 id="swiggy-bb-title">{group?.name || 'Start a group restaurant order'}</h2>
             {foodMode === 'mock' && (
               <p className="swiggy-bb-notice" role="note">
-                Mock Swiggy MCP data only — restaurants, menus, prices, availability and carts are illustrative, not live.
-                No Swiggy order or payment is placed.
+                Restaurant choices come from IndiaRestros. Its menu listings do not confirm stock or place a restaurant order.
               </p>
             )}
             {error && <p className="swiggy-bb-error" role="alert">{error}</p>}
@@ -327,7 +332,7 @@ export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, 
                   </span>
                 </label>
                 <label>
-                  Open restaurant
+                  Restaurant
                   <select value={selectedRestaurantId} onChange={event => setSelectedRestaurantId(event.target.value)} required>
                     <option value="">Choose a restaurant</option>
                     {restaurants.map(restaurant => (
@@ -384,7 +389,7 @@ export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, 
                           return (
                             <article className="swiggy-bb-dish" key={dish.menu_item_id}>
                               <div className="swiggy-bb-dish-heading">
-                                <span><b>{dish.name}</b><small>Menu price {money(dish.price)} · {dish.inStock} available</small></span>
+                                <span><b>{dish.name}</b><small>{group.restaurant.sourceType==='indiarestros'?`Menu price ${money(dish.price)} · Availability not provided`:`Menu price ${money(dish.price)} · ${dish.inStock} available`}</small></span>
                               </div>
                               {groups.map(group => (
                                 <label key={group.id} className="swiggy-bb-option">
@@ -427,7 +432,7 @@ export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, 
                                   })}
                                 </fieldset>
                               ))}
-                              <div className="swiggy-bb-dish-actions">
+                              {group.restaurant.sourceType==='indiarestros' ? <p className="swiggy-bb-notice">IndiaRestros lists this menu item. It does not provide current stock, and no order can be placed from this listing.</p> : <div className="swiggy-bb-dish-actions">
                                 <label>Quantity
                                   <input
                                     type="number"
@@ -440,7 +445,7 @@ export default function SwiggyBatchbiteGroup({ page, api, token, flow, setFlow, 
                                 <button type="button" className="bb-swiggy-primary" disabled={busy || Number(dish.inStock) < 1} onClick={() => addDish(dish)}>
                                   Add to my selections
                                 </button>
-                              </div>
+                              </div>}
                             </article>
                           );
                         })}

@@ -7,7 +7,7 @@ const base = path.dirname(fileURLToPath(import.meta.url));
 export const dataPath = process.env.CAMPUSBITE_DATA_FILE || path.join(base, 'data', 'db.json');
 let tail = Promise.resolve();
 
-const emptyDb = () => ({ students: [], groups: [], swiggyGroups: [], orders: [], individualOrders: [], groupOrders: [], sessions: [], authSessions: [], favorites: [], connections: [], idempotency: [], swiggyConnections: [], swiggyOAuthClients: [], swiggyOAuthStates: [], swiggyAddressSelections: [] });
+const emptyDb = () => ({ students: [], groups: [], swiggyGroups: [], indiaRestrosBatchbiteGroups: [], orders: [], individualOrders: [], groupOrders: [], sessions: [], authSessions: [], favorites: [], connections: [], idempotency: [], swiggyConnections: [], swiggyOAuthClients: [], swiggyOAuthStates: [], swiggyAddressSelections: [], surplusListings: [] });
 
 export async function readDb() {
   try {

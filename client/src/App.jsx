@@ -4,8 +4,10 @@ import BatchBite from'./BatchBite.jsx';
 import FoodBuddy from'./FoodBuddy.jsx';
 import SmartMealMatching from'./SmartMealMatching.jsx';
 import RestaurantBrowser from'./RestaurantBrowser.jsx';
+import IndiaRestrosOrderReview from './IndiaRestrosOrderReview.jsx';
 import {API_BASE} from'./api.js';
 import {BIRYANI_IMAGE,fallbackFoodImage,imageForOffer} from'./food-images.js';
+import RestaurantSurplusDashboard from './RestaurantSurplusDashboard.jsx';
 
 const icon=(I,size=18)=><I size={size} strokeWidth={1.8}/>;
 const API=API_BASE;
@@ -22,11 +24,16 @@ const CATEGORIES=[
 ];
 
 export default function App(){
-  const[page,setPage]=useState(()=>localStorage.getItem('campusbite-session')&&new URLSearchParams(location.search).has('group')?'BatchBite':'Home');
+  if(window.location.pathname === '/restaurant') return <RestaurantSurplusDashboard/>;
+  return <StudentApp/>;
+}
+
+function StudentApp(){
+  const[page,setPage]=useState(()=>localStorage.getItem('campusbite-session')&&(new URLSearchParams(location.search).has('group')||new URLSearchParams(location.search).has('batchbiteGroup'))?'BatchBite':'Home');
   const[authToken,setAuthToken]=useState(()=>localStorage.getItem('campusbite-session')||'');
   const[authLoading,setAuthLoading]=useState(true);
-  const[authMode,setAuthMode]=useState('');
-  const[pendingPage,setPendingPage]=useState('');
+  const[authMode,setAuthMode]=useState(()=>!localStorage.getItem('campusbite-session')&&new URLSearchParams(location.search).has('batchbiteGroup')?'login':'');
+  const[pendingPage,setPendingPage]=useState(()=>new URLSearchParams(location.search).has('batchbiteGroup')?'BatchBite':'');
   const[offers,setOffers]=useState([]);
   const[sessions,setSessions]=useState([]);
   const[favorites,setFavorites]=useState([]);
@@ -34,6 +41,8 @@ export default function App(){
   const[recommendations,setRecommendations]=useState([]);
   const[launchOffer,setLaunchOffer]=useState('');
   const[launchOfferMode,setLaunchOfferMode]=useState('create');
+  const[restaurantContext,setRestaurantContext]=useState(null);
+  const[restaurantOrderDraft,setRestaurantOrderDraft]=useState(()=>{try{const saved=JSON.parse(localStorage.getItem('campusbite-indiarestros-order-draft')||'null');return saved?.restaurant&&Array.isArray(saved.items)?saved:null;}catch{return null;}});
   const[query,setQuery]=useState('');
   const[toast,setToast]=useState('');
   const[modal,setModal]=useState('');
@@ -42,6 +51,8 @@ export default function App(){
   const[homeFilter,setHomeFilter]=useState('all');
   const[profile,setProfile]=useState({name:'',email:'',college:'',year:'1st year',preference:'Any',budget:150,department:'',interests:[]});
   const[mySessions,setMySessions]=useState([]);
+  const[restaurantLocation,setRestaurantLocation]=useState(()=>{try{return JSON.parse(localStorage.getItem('campusbite-restaurant-location'))||{lat:13.0100,lon:80.2350,label:'Anna University, Chennai'};}catch{return {lat:13.0100,lon:80.2350,label:'Anna University, Chennai'};}});
+  const[locationOpen,setLocationOpen]=useState(false),[locationQuery,setLocationQuery]=useState(''),[locationResults,setLocationResults]=useState([]),[locationBusy,setLocationBusy]=useState(false),[locationError,setLocationError]=useState('');
 
   useEffect(()=>{
     if(!authToken){setAuthLoading(false);setSwiggyFavorites([]);return;}
@@ -57,6 +68,17 @@ export default function App(){
   },[authToken]);
 
   const notify=t=>{setToast(t);setTimeout(()=>setToast(''),2800)};
+  useEffect(()=>{try{if(restaurantOrderDraft)localStorage.setItem('campusbite-indiarestros-order-draft',JSON.stringify(restaurantOrderDraft));else localStorage.removeItem('campusbite-indiarestros-order-draft');}catch{notify('Could not save your IndiaRestros cart in this browser. Keep this page open while reviewing it.');}},[restaurantOrderDraft]);
+  function chooseRestaurantLocation(next){setRestaurantLocation(next);localStorage.setItem('campusbite-restaurant-location',JSON.stringify(next));setLocationOpen(false);setLocationResults([]);setLocationError('');}
+  async function searchRestaurantLocations(event){
+    event.preventDefault();if(!locationQuery.trim())return;setLocationBusy(true);setLocationError('');
+    try{const response=await fetch(`${API}/indiarestros/places?q=${encodeURIComponent(locationQuery.trim())}&type=locality&limit=8`,{headers:{Authorization:`Bearer ${authToken}`}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Could not search for that location.');const rows=Array.isArray(data)?data:['places','results','hits','items','data'].map(key=>data?.[key]).find(Array.isArray)||[];setLocationResults(rows);if(!rows.length)setLocationError('No matching places found. Try a nearby area or city.');}catch(error){setLocationError(error.message);}finally{setLocationBusy(false);}
+  }
+  async function selectRestaurantPlace(place){
+    let item=place;if((place.lat==null&&place.latitude==null||place.lon==null&&place.longitude==null)&&place.id){try{const response=await fetch(`${API}/indiarestros/places/${encodeURIComponent(place.id)}`,{headers:{Authorization:`Bearer ${authToken}`}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Could not load this place.');item=data.place||data.data||data;}catch(error){setLocationError(error.message);return;}}
+    const lat=Number(item.lat??item.latitude),lon=Number(item.lon??item.longitude);chooseRestaurantLocation({...Number.isFinite(lat)&&Number.isFinite(lon)?{lat,lon}:{},label:item.name||item.locality||item.city||'Selected location',near:item.name||item.locality||item.city,city:item.city_slug||item.city,locality:item.locality_slug||item.locality});
+  }
+  function useRestaurantCurrentLocation(){if(!navigator.geolocation){setLocationError('Location access is not supported by this browser.');return;}setLocationBusy(true);setLocationError('');navigator.geolocation.getCurrentPosition(position=>{chooseRestaurantLocation({lat:position.coords.latitude,lon:position.coords.longitude,label:'Current location'});setLocationBusy(false);},()=>{setLocationBusy(false);setLocationError('Could not read your location. Allow location access or search for a place.');},{enableHighAccuracy:false,timeout:8000,maximumAge:300000});}
   const go=p=>{
     if(!authToken&&p!=='Home'){
       setPendingPage(p);
@@ -67,6 +89,15 @@ export default function App(){
     setPage(p);
     setAuthMode('');
     window.scrollTo(0,0);
+  };
+  function reviewIndiaRestroOrder(order){setRestaurantOrderDraft({...order,location:restaurantLocation});go('Review Order');}
+  function clearIndiaRestroOrder(){setRestaurantOrderDraft(null);}
+  function continueIndiaRestroGroupOrder(){setRestaurantContext(null);go('BatchBite');}
+  function markIndiaRestroOrderTransferred(){setRestaurantOrderDraft(null);}
+  const openIndiaRestro=(item,mode)=>{
+    if(mode==='restaurant'){setRestaurantContext(item);go('BatchBite');return;}
+    if(!item){go('BatchBite');return;}
+    setLaunchOffer(item.id);setLaunchOfferMode(mode||'individual');go('BatchBite');
   };
 
   const filtered=useMemo(()=>offers.filter(o=>(o.name+' '+o.restaurant+' '+(o.category||'')).toLowerCase().includes(query.toLowerCase())),[offers,query]);
@@ -146,9 +177,9 @@ export default function App(){
           </button>
 
           {authToken?<>
-            <button className="location-btn" title="Campus location is fixed in this demo" onClick={()=>notify('Campus location is fixed to North Campus in this demo.')}>
+            <button className="location-btn" aria-label="Choose restaurant location" title="Choose restaurant location" onClick={()=>{setLocationOpen(true);setLocationError('');}}>
               <MapPin size={16} color="#fc8019"/>
-              <b>North Campus</b>
+              <span className="location-summary"><small>Choose location</small><b>{restaurantLocation.label}</b></span>
               <ChevronDown size={14} color="#686b78"/>
             </button>
 
@@ -158,7 +189,7 @@ export default function App(){
             </div>
 
             <nav>
-              {['Home','BatchBite','Smart Meals','Food Buddy','My Orders','My Groups'].map(n=>(
+              {['Home','BatchBite',...(restaurantOrderDraft?.items?.length?['Review Order']:[]),'Smart Meals','Food Buddy','My Orders','My Groups'].map(n=>(
                 <button className={page===n?'nav-active':''} onClick={()=>go(n)} key={n}>{n}</button>
               ))}
             </nav>
@@ -177,6 +208,7 @@ export default function App(){
           </div>}
         </div>
       </header>
+      {locationOpen&&<div className="location-picker-backdrop" onMouseDown={event=>event.target===event.currentTarget&&setLocationOpen(false)}><section className="location-picker" role="dialog" aria-modal="true" aria-labelledby="location-picker-title"><button className="location-picker-close" aria-label="Close location picker" onClick={()=>setLocationOpen(false)}><X size={18}/></button><span className="section-kicker">RESTAURANT LOCATION</span><h2 id="location-picker-title">Choose a location</h2><p>Restaurants will be shown near the location you select.</p><form className="location-picker-search" onSubmit={searchRestaurantLocations}><MapPin size={16}/><input autoFocus aria-label="Type a city or area" placeholder="Type a city, area or landmark" value={locationQuery} onChange={event=>setLocationQuery(event.target.value)}/><button type="submit" disabled={locationBusy}>Search</button></form><button type="button" className="location-current-button" onClick={useRestaurantCurrentLocation} disabled={locationBusy}><MapPin size={16}/>{locationBusy?'Finding location…':'Use current location'}</button>{locationError&&<p className="location-picker-error" role="alert">{locationError}</p>}{locationResults.length>0&&<div className="location-picker-results">{locationResults.map((place,index)=><button type="button" key={place.id||index} onClick={()=>selectRestaurantPlace(place)}><MapPin size={15}/><span><b>{place.name||place.locality||place.city||'Place'}</b><small>{[place.locality,place.city].filter(Boolean).join(', ')}</small></span><ChevronDown size={14}/></button>)}</div>}</section></div>}
 
       {/* ── HOME PAGE ── */}
       {page==='Home'&&(
@@ -273,7 +305,7 @@ export default function App(){
 
             {/* Meal cards */}
             {authToken&&<>
-            <RestaurantBrowser api={API} token={authToken}/>
+            <RestaurantBrowser api={API} token={authToken} location={restaurantLocation} onNavigate={openIndiaRestro} onReviewOrder={reviewIndiaRestroOrder} orderDraft={restaurantOrderDraft}/>
             <section className="section-block" data-reveal>
               <div className="section-heading">
                 <div><span className="section-kicker">TONIGHT'S GOOD FINDS</span><h2>Good food, going for less.</h2></div>
@@ -326,6 +358,7 @@ export default function App(){
         </>
       )}
 
+      {page==='Review Order'&&<IndiaRestrosOrderReview order={restaurantOrderDraft} onBack={()=>go('Home')} onOrderGroup={continueIndiaRestroGroupOrder} onClear={()=>{clearIndiaRestroOrder();go('Home');}}/>}
       {page==='Food Buddy'&&<FoodBuddy profile={profile} notify={notify} token={authToken}/>}
       {page==='Smart Meals'&&<SmartMealMatching api={API} token={authToken} profile={profile} swiggyFavorites={swiggyFavorites} onToggleSwiggyFavorite={toggleSwiggyFavorite}/>}
 
@@ -353,7 +386,10 @@ export default function App(){
         </main>
       )}
       {(page==='BatchBite'||page==='My Groups'||page==='My Orders')&&(
-        <BatchBite page={page} api={API+'/batchbite'} swiggyOrdersApi={API+'/swiggy/orders'} swiggyAddressesApi={API+'/swiggy/addresses'} profile={profile} token={authToken} notify={notify} navigate={go} favorites={favorites} onFavorite={toggleFavorite} initialQuery={query} initialOfferId={launchOffer} initialOfferMode={launchOfferMode} onInitialOfferConsumed={()=>setLaunchOffer('')}/>
+        <>
+          {page==='BatchBite'&&restaurantContext&&<main className="page-main ir-transfer"><section className="bb-menu-section"><div className="bb-list-head"><div><span className="section-kicker">FROM HOME · INDIARESTROS</span><h2>{restaurantContext.restaurant.name}</h2><p>{restaurantContext.restaurant.address||[restaurantContext.restaurant.locality,restaurantContext.restaurant.city].filter(Boolean).join(', ')||'Anna University, Chennai'} · Restaurant and menu selection carried from discovery.</p></div><button className="bb-outline" onClick={()=>setRestaurantContext(null)}>Clear selection</button></div><div className="ir-transfer-menu">{restaurantContext.menu.length?restaurantContext.menu.map((item,index)=><article key={item.id||item.menu_item_id||`${item.name}-${index}`}><div><b>{item.name}</b>{item.description&&<small>{item.description}</small>}<small>Menu listing · availability not confirmed</small></div>{item.price!=null&&<strong>₹{Number(item.price).toLocaleString('en-IN')}</strong>}</article>):<p>No menu items are listed for this restaurant.</p>}</div></section></main>}
+          <BatchBite page={page} api={API+'/batchbite'} swiggyOrdersApi={API+'/swiggy/orders'} swiggyAddressesApi={API+'/swiggy/addresses'} profile={profile} token={authToken} notify={notify} navigate={go} favorites={favorites} onFavorite={toggleFavorite} initialQuery={query} initialOfferId={launchOffer} initialOfferMode={launchOfferMode} onInitialOfferConsumed={()=>setLaunchOffer('')} restaurantLocation={restaurantLocation} initialIndiaRestrosOrder={restaurantOrderDraft} onIndiaRestrosOrderTransferred={markIndiaRestroOrderTransferred}/>
+        </>
       )}
 
       {/* ── SWIGGY-STYLE FOOTER ── */}
@@ -517,7 +553,7 @@ function CreateSession({onCreate,busy}){
       <h2>Make room for one more.</h2>
       <p>Pick a public spot on campus and invite fellow students.</p>
       <label>What kind of dinner?<input required placeholder="e.g. First-year food buddies" value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/></label>
-      <label>Public restaurant meeting spot<input required placeholder="e.g. Café Mocha, University Road" value={form.restaurant} onChange={e=>setForm({...form,restaurant:e.target.value})}/></label>
+      <label>Public restaurant meeting spot<input required placeholder="e.g. Café Mocha, Anna University, Chennai" value={form.restaurant} onChange={e=>setForm({...form,restaurant:e.target.value})}/></label>
       <div className="form-pair">
         <label>Cuisine
           <select value={form.cuisine} onChange={e=>setForm({...form,cuisine:e.target.value})}>

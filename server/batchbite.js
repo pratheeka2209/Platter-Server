@@ -4,13 +4,13 @@ import { inspectDb, transact } from './store.js';
 
 const router = express.Router();
 const meals = [
-  { id: 'biryani', name: 'Dum Biryani Feast', restaurant: 'The Spice Route', description: 'Slow-cooked basmati rice, warm spices and a generous side of raita.', image: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=900&q=80', category: 'Non-veg', original: 150, individualPrice: 120, available: 30, area: 'North Campus', ends: 'Collect by 9:30 PM', tiers: [{ min: 1, price: 120 }, { min: 5, price: 100 }, { min: 10, price: 85 }, { min: 20, price: 70 }] },
-  { id: 'thali', name: 'Homestyle Veg Thali', restaurant: "Amma's Kitchen", description: 'A hearty home-style plate with seasonal vegetables, dal, rice and roti.', image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80', category: 'Veg', original: 160, individualPrice: 110, available: 24, area: 'North Campus', ends: 'Collect by 8:45 PM', tiers: [{ min: 1, price: 110 }, { min: 5, price: 95 }, { min: 10, price: 80 }, { min: 20, price: 65 }] },
-  { id: 'pizza', name: 'Classic Margherita', restaurant: 'Campus Oven', description: 'Stone-baked crust, tomato, mozzarella and fresh basil.', image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80', category: 'Veg', original: 220, individualPrice: 150, available: 16, area: 'Engineering Gate', ends: 'Collect by 10 PM', tiers: [{ min: 1, price: 150 }, { min: 5, price: 130 }, { min: 10, price: 110 }, { min: 20, price: 90 }] },
-  { id: 'dosa', name: 'Masala Dosa Box', restaurant: 'Dosa Corner', description: 'Crisp dosa with potato masala, coconut chutney and sambar.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80', category: 'Veg', original: 130, individualPrice: 90, available: 20, area: 'Library Road', ends: 'Collect by 9 PM', tiers: [{ min: 1, price: 90 }, { min: 5, price: 75 }, { min: 10, price: 60 }, { min: 20, price: 50 }] },
-  { id: 'paneer-butter-masala', name: 'Paneer Butter Masala', restaurant: 'Punjab Junction', description: 'Soft paneer in a buttery tomato gravy, served with rice and roti.', image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85', category: 'Veg', original: 190, individualPrice: 145, available: 18, area: 'North Campus', ends: 'Collect by 9:15 PM', tiers: [{ min: 1, price: 145 }, { min: 5, price: 125 }, { min: 10, price: 110 }, { min: 20, price: 95 }] },
-  { id: 'veg-jalfrezi', name: 'Vegetable Jalfrezi', restaurant: 'Green Chilli', description: 'Seasonal vegetables tossed with peppers in a bright, spiced masala.', image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=85', category: 'Veg', original: 170, individualPrice: 125, available: 16, area: 'North Campus', ends: 'Collect by 9:20 PM', tiers: [{ min: 1, price: 125 }, { min: 5, price: 110 }, { min: 10, price: 95 }, { min: 20, price: 80 }] },
-  { id: 'crispy-samosas', name: 'Crispy Samosas', restaurant: 'Chaat Street', description: 'Golden pastry filled with spiced potato, served with chutney.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85', category: 'Veg', original: 90, individualPrice: 65, available: 24, area: 'Library Road', ends: 'Collect by 8:30 PM', tiers: [{ min: 1, price: 65 }, { min: 5, price: 55 }, { min: 10, price: 45 }, { min: 20, price: 35 }] }
+  { id: 'biryani', name: 'Dum Biryani Feast', restaurant: 'The Spice Route', description: 'Slow-cooked basmati rice, warm spices and a generous side of raita.', image: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=900&q=80', category: 'Non-veg', original: 150, individualPrice: 120, available: 30, area: 'Anna University, Chennai', ends: 'Collect by 9:30 PM', tiers: [{ min: 1, price: 120 }, { min: 5, price: 100 }, { min: 10, price: 85 }, { min: 20, price: 70 }] },
+  { id: 'thali', name: 'Homestyle Veg Thali', restaurant: "Amma's Kitchen", description: 'A hearty home-style plate with seasonal vegetables, dal, rice and roti.', image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80', category: 'Veg', original: 160, individualPrice: 110, available: 24, area: 'Anna University, Chennai', ends: 'Collect by 8:45 PM', tiers: [{ min: 1, price: 110 }, { min: 5, price: 95 }, { min: 10, price: 80 }, { min: 20, price: 65 }] },
+  { id: 'pizza', name: 'Classic Margherita', restaurant: 'Campus Oven', description: 'Stone-baked crust, tomato, mozzarella and fresh basil.', image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80', category: 'Veg', original: 220, individualPrice: 150, available: 16, area: 'Anna University, Chennai', ends: 'Collect by 10 PM', tiers: [{ min: 1, price: 150 }, { min: 5, price: 130 }, { min: 10, price: 110 }, { min: 20, price: 90 }] },
+  { id: 'dosa', name: 'Masala Dosa Box', restaurant: 'Dosa Corner', description: 'Crisp dosa with potato masala, coconut chutney and sambar.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80', category: 'Veg', original: 130, individualPrice: 90, available: 20, area: 'Anna University, Chennai', ends: 'Collect by 9 PM', tiers: [{ min: 1, price: 90 }, { min: 5, price: 75 }, { min: 10, price: 60 }, { min: 20, price: 50 }] },
+  { id: 'paneer-butter-masala', name: 'Paneer Butter Masala', restaurant: 'Punjab Junction', description: 'Soft paneer in a buttery tomato gravy, served with rice and roti.', image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85', category: 'Veg', original: 190, individualPrice: 145, available: 18, area: 'Anna University, Chennai', ends: 'Collect by 9:15 PM', tiers: [{ min: 1, price: 145 }, { min: 5, price: 125 }, { min: 10, price: 110 }, { min: 20, price: 95 }] },
+  { id: 'veg-jalfrezi', name: 'Vegetable Jalfrezi', restaurant: 'Green Chilli', description: 'Seasonal vegetables tossed with peppers in a bright, spiced masala.', image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=85', category: 'Veg', original: 170, individualPrice: 125, available: 16, area: 'Anna University, Chennai', ends: 'Collect by 9:20 PM', tiers: [{ min: 1, price: 125 }, { min: 5, price: 110 }, { min: 10, price: 95 }, { min: 20, price: 80 }] },
+  { id: 'crispy-samosas', name: 'Crispy Samosas', restaurant: 'Chaat Street', description: 'Golden pastry filled with spiced potato, served with chutney.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85', category: 'Veg', original: 90, individualPrice: 65, available: 24, area: 'Anna University, Chennai', ends: 'Collect by 8:30 PM', tiers: [{ min: 1, price: 65 }, { min: 5, price: 55 }, { min: 10, price: 45 }, { min: 20, price: 35 }] }
 ];
 const error = (res, status, message) => res.status(status).json({ error: message });
 const offer = id => meals.find(m => m.id === id);
@@ -33,7 +33,17 @@ const validQty = q => Number.isSafeInteger(Number(q)) && Number(q) > 0 && Number
 function idempotencyKey(req) { const key = normalize(req.get('idempotency-key')); if (/^[A-Za-z0-9_-]{12,100}$/.test(key)) return key; return req.baseUrl === '/api' ? crypto.randomUUID() : null; }
 const fingerprint = value => crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
-router.get('/offers', async (req, res, next) => { try { res.json(await inspectDb(db => meals.map(m => ({ ...m, initialAvailable: m.available, available: available(db, m.id) })))); } catch (e) { next(e); } });
+router.get('/offers', async (req, res, next) => {
+  try {
+    const liveMeals = meals.filter(meal => !meal.isOsm);
+    const result = await inspectDb(db => liveMeals.map(meal => ({
+      ...meal,
+      initialAvailable: meal.available,
+      available: available(db, meal.id),
+    })));
+    res.json(result);
+  } catch (e) { next(e); }
+});
 router.post('/orders/individual', async (req, res, next) => {
   try {
     const meal = offer(req.body?.offerId), quantity = Number(req.body?.quantity);
@@ -208,4 +218,8 @@ router.post('/groups/:id/cancel', async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
+// ── Surplus listings – live curated data from campus restaurants ─────────────
+router.get('/surplus', (req, res) => res.json([]));
+
 export default router;
+

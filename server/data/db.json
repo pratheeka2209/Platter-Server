@@ -97,6 +97,34 @@
       "passwordHash": "cfedb01448590908e318246c769eadda27df22ae4478a458a86d436de7e22f828121bd1107919f0561192ec3d9b2f0a2fa4179de15b98bbf7cb48e6e3db5b818",
       "passwordSalt": "9c616b6bc0b2c9b34be1438396356967",
       "createdAt": "2026-12-08T09:43:49.239Z"
+    },
+    {
+      "id": "st-61fd226e-f5ee-473a-9ab7-d46896fa530a",
+      "name": "Lily",
+      "email": "mike@gmail.com",
+      "college": "ABC College of Engineering",
+      "year": "1st year",
+      "preference": "Any",
+      "budget": 150,
+      "department": "",
+      "interests": [],
+      "passwordHash": "fb3e051e3ab53473426168c92777a9678e6798fd69ece8e903053c6bc0e30e6049a9f297d821c57d8f32ccfff02263a51d49ff01cd31f1ecae2b12f296112414",
+      "passwordSalt": "a94fa4ce5a257c74c0c63c7edd659151",
+      "createdAt": "2026-12-11T05:14:55.178Z"
+    },
+    {
+      "id": "st-12104f63-95c1-4887-90d0-e4f7d0bcf735",
+      "name": "Test User",
+      "email": "test@test.com",
+      "college": "Anna University",
+      "year": "1st year",
+      "preference": "Any",
+      "budget": 150,
+      "department": "",
+      "interests": [],
+      "passwordHash": "dc3d997340fd848b8b989ef6b0bf0a31c870dd054ec25cabee22a5fe931687e8beda4d6ec25942b82bf875f7fc8f97db4f5168eea89aeeba6d616062c6139391",
+      "passwordSalt": "22fa20782f84f8226877a585f90ee862",
+      "createdAt": "2026-12-11T06:07:58.234Z"
     }
   ],
   "groups": [
@@ -189,6 +217,63 @@
       "confirmedAt": "2026-12-07T14:28:30.883Z"
     }
   ],
+  "swiggyGroups": [
+    {
+      "id": "SBG-a12f9781-cfa0-4072-87d8-155da54822bd",
+      "name": "jolly",
+      "organizer": "Lily",
+      "organizerId": "st-61fd226e-f5ee-473a-9ab7-d46896fa530a",
+      "restaurant": {
+        "id": "IRR-9M6WK23F9J",
+        "name": "Sri Krishna Sweets",
+        "areaName": "Anna University, Chennai",
+        "imageUrl": "",
+        "sourceType": "indiarestros"
+      },
+      "inviteCode": "SG-F20685A0",
+      "status": "Open",
+      "createdAt": "2026-12-11T16:01:22.497Z",
+      "selectionRevision": 0,
+      "cartId": null,
+      "checkout": null,
+      "members": [
+        {
+          "studentId": "st-61fd226e-f5ee-473a-9ab7-d46896fa530a",
+          "name": "Lily",
+          "selections": [],
+          "joinedAt": "2026-12-11T16:01:22.497Z"
+        }
+      ]
+    },
+    {
+      "id": "SBG-127d05bc-a375-427f-a703-aad890d578a3",
+      "name": "friends",
+      "organizer": "Lily",
+      "organizerId": "st-61fd226e-f5ee-473a-9ab7-d46896fa530a",
+      "restaurant": {
+        "id": "IRR-G6S2SJH1F3",
+        "name": "Gourmet's Basket",
+        "areaName": "Anna University, Chennai",
+        "imageUrl": "",
+        "sourceType": "indiarestros"
+      },
+      "inviteCode": "SG-067ED4EA",
+      "status": "Open",
+      "createdAt": "2026-12-12T03:27:22.741Z",
+      "selectionRevision": 0,
+      "cartId": null,
+      "checkout": null,
+      "members": [
+        {
+          "studentId": "st-61fd226e-f5ee-473a-9ab7-d46896fa530a",
+          "name": "Lily",
+          "selections": [],
+          "joinedAt": "2026-12-12T03:27:22.741Z"
+        }
+      ]
+    }
+  ],
+  "indiaRestrosBatchbiteGroups": [],
   "orders": [],
   "individualOrders": [
     {
@@ -263,7 +348,7 @@
     {
       "id": "s2",
       "title": "South Indian comfort food",
-      "restaurant": "Dosa Corner, Library Road",
+      "restaurant": "Dosa Corner, Anna University, Chennai",
       "cuisine": "South Indian",
       "budget": 120,
       "time": "Today · 8:00 PM",
@@ -282,7 +367,7 @@
     {
       "id": "s3",
       "title": "Budget dinner crew",
-      "restaurant": "Amma's Kitchen, North Campus",
+      "restaurant": "Amma's Kitchen, Anna University, Chennai",
       "cuisine": "North Indian",
       "budget": 100,
       "time": "Today · 8:30 PM",
@@ -332,6 +417,16 @@
       "tokenHash": "1969ea5f01633554f2f9111e8fe583c5feaa49add77d437c8ff732cf8bc4adbe",
       "studentId": "st-ef32174b-8df5-4791-8847-614abce5aae2",
       "expiresAt": 1799315029254
+    },
+    {
+      "tokenHash": "355b7b68f28cc7de7185f50c3045b755915e6ea207275b56fbb06e54e2edd34f",
+      "studentId": "st-61fd226e-f5ee-473a-9ab7-d46896fa530a",
+      "expiresAt": 1799558095221
+    },
+    {
+      "tokenHash": "d269c97612fb0692c9c6b256a1a1a3b9b38dec6ffe82cdbdd9f3fba43185bbf7",
+      "studentId": "st-12104f63-95c1-4887-90d0-e4f7d0bcf735",
+      "expiresAt": 1799561278242
     }
   ],
   "favorites": [],
@@ -345,5 +440,10 @@
       "resourceId": "BB-6eaddfc3-b1f7-4dc9-8bf7-b33487a9715e",
       "createdAt": 1796653695535
     }
-  ]
+  ],
+  "swiggyConnections": [],
+  "swiggyOAuthClients": [],
+  "swiggyOAuthStates": [],
+  "swiggyAddressSelections": [],
+  "surplusListings": []
 }

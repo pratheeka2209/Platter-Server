@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import express from 'express';
 import { inspectDb, transact } from '../store.js';
+import { indiaRestrosRequest } from '../indiaRestrosService.js';
 
 const MOCK_ADDRESS_ID = 'mock-campus-address';
 const routerError = (res, status, message) => res.status(status).json({ error: message });
@@ -401,17 +402,31 @@ export function createSwiggyBatchbiteRouter({ config, foodDiscovery, logger }) {
       if (name.length < 2 || name.length > 48 || !restaurantId || restaurantId.length > 200) {
         return routerError(res, 400, 'Provide a group name and a valid restaurant.');
       }
-      const restaurants = await foodDiscovery.searchRestaurants(req.user.id, {
-        query: typeof req.body?.restaurantName === 'string'
-          ? req.body.restaurantName.trim()
-          : 'popular restaurants'
-      });
-      const restaurant = restaurants.restaurants.find(item => item.id === restaurantId);
-      if (!restaurant) return routerError(res, 404, 'Restaurant was not found in current Swiggy discovery results.');
-      if (restaurant.availabilityStatus !== 'OPEN') return routerError(res, 409, 'This restaurant is not currently open.');
-      const menu = await foodDiscovery.getRestaurantMenu(req.user.id, restaurantId);
-      if (!menu.restaurant || menu.restaurant.id !== restaurantId) {
-        return routerError(res, 409, 'Restaurant details could not be verified.');
+      let restaurant;
+      if (req.body?.sourceType === 'indiarestros') {
+        const detailData = await indiaRestrosRequest(`/restaurants/${encodeURIComponent(restaurantId)}`);
+        const osmRestaurant = detailData?.restaurant || detailData?.data || detailData;
+        if (!osmRestaurant?.id && !osmRestaurant?.restaurant_id) return routerError(res, 404, 'Restaurant was not found in IndiaRestros.');
+        restaurant = {
+          id: String(osmRestaurant.id ?? osmRestaurant.restaurant_id ?? restaurantId),
+          name: osmRestaurant.name || req.body.restaurantName || 'Restaurant',
+          areaName: osmRestaurant.locality || osmRestaurant.city || 'Anna University, Chennai',
+          imageUrl: osmRestaurant.image_url || osmRestaurant.imageUrl || '',
+          sourceType: 'indiarestros',
+        };
+      } else {
+        const restaurants = await foodDiscovery.searchRestaurants(req.user.id, {
+          query: typeof req.body?.restaurantName === 'string'
+            ? req.body.restaurantName.trim()
+            : 'popular restaurants'
+        });
+        restaurant = restaurants.restaurants.find(item => item.id === restaurantId);
+        if (!restaurant) return routerError(res, 404, 'Restaurant was not found in current Swiggy discovery results.');
+        if (restaurant.availabilityStatus !== 'OPEN') return routerError(res, 409, 'This restaurant is not currently open.');
+        const menu = await foodDiscovery.getRestaurantMenu(req.user.id, restaurantId);
+        if (!menu.restaurant || menu.restaurant.id !== restaurantId) {
+          return routerError(res, 409, 'Restaurant details could not be verified.');
+        }
       }
 
       const created = await transact(db => {
@@ -429,7 +444,8 @@ export function createSwiggyBatchbiteRouter({ config, foodDiscovery, logger }) {
             id: restaurant.id,
             name: restaurant.name,
             areaName: restaurant.areaName,
-            imageUrl: restaurant.imageUrl
+            imageUrl: restaurant.imageUrl,
+            ...(restaurant.sourceType ? { sourceType: restaurant.sourceType } : {})
           },
           inviteCode,
           status: 'Open',
@@ -532,6 +548,19 @@ export function createSwiggyBatchbiteRouter({ config, foodDiscovery, logger }) {
       if (!group) return routerError(res, 404, 'Swiggy group not found.');
       const query = cleanString(req.query.q);
       if (!query || query.length > 120) return routerError(res, 400, 'Enter a dish search between 1 and 120 characters.');
+      if (group.restaurant.sourceType === 'indiarestros') {
+        const data = await indiaRestrosRequest(`/restaurants/${encodeURIComponent(group.restaurant.id)}/menu`, { limit: 60 });
+        const categories = data?.sections || data?.categories || data?.menu || data?.items || data?.data || [];
+        const flatten = (items, output = []) => {
+          for (const entry of Array.isArray(items) ? items : []) {
+            if (entry?.items || entry?.dishes || entry?.subcategories) flatten(entry.items || entry.dishes || entry.subcategories, output);
+            else if (entry && (entry.name || entry.dish_name) && (entry.price !== undefined || entry.price_inr !== undefined)) output.push({ menu_item_id: String(entry.id ?? entry.menu_item_id ?? `${group.restaurant.id}-${output.length}`), restaurant_id: group.restaurant.id, name: entry.name || entry.dish_name, price: entry.price ?? entry.price_inr, description: entry.description || '' });
+          }
+          return output;
+        };
+        const items = flatten(categories).filter(item => item.name.toLowerCase().includes(query.toLowerCase()));
+        return res.json({ mode: 'indiarestros', sourceType: 'indiarestros', items });
+      }
       const result = await foodDiscovery.searchDishes(group.organizerId, {
         query,
         restaurantId: group.restaurant.id

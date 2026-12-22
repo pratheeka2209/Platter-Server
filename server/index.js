@@ -7,6 +7,12 @@ import { inspectDb, transact } from './store.js';
 import { RestaurantService, MenuService, ReservationService } from './services/MockServices.js';
 import { SwiggyFoodDiscovery } from './swiggy/foodDiscovery.js';
 import batchbiteRouter from './batchbite.js';
+import indiaRestrosRouter from './indiaRestrosRoutes.js';
+import { createIndiaRestrosBatchbiteRouter } from './indiaRestrosBatchbiteRoutes.js';
+import { createBatchbiteSurplusRouter } from './batchbiteSurplusRoutes.js';
+import { createRestaurantRepresentativeAuthRouter } from './restaurantRepresentativeAuth.js';
+import { createRestaurantRepresentativeRouter } from './restaurantRepresentativeRoutes.js';
+import { indiaRestrosRequest } from './indiaRestrosService.js';
 import { createSmartMealRouter } from './smartMealRoutes.js';
 import { getSwiggyConfig } from './swiggy/config.js';
 import { createSwiggyLogger } from './swiggy/logger.js';
@@ -41,7 +47,7 @@ const foodDiscovery = new SwiggyFoodDiscovery({
 const restaurantService = new RestaurantService(foodDiscovery);
 const menuService = new MenuService(foodDiscovery);
 const DAY = 24 * 60 * 60 * 1000;
-const allowedOrigins = new Set((process.env.CORS_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173').split(',').map(value => value.trim()).filter(Boolean));
+const allowedOrigins = new Set((process.env.CORS_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174').split(',').map(value => value.trim()).filter(Boolean));
 
 app.use(cors({
   origin(origin, cb) { cb(null, !origin || allowedOrigins.has(origin)); },
@@ -57,19 +63,19 @@ const tokenHash = token => crypto.createHash('sha256').update(token).digest('hex
 const clean = value => typeof value === 'string' ? value.trim() : '';
 const positiveInt = value => Number.isSafeInteger(Number(value)) && Number(value) > 0;
 const offers = [
-  { id: 'biryani', name: 'Dum Biryani Feast', restaurant: 'The Spice Route', image: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=900&q=80', category: 'Non-veg', original: 180, individualPrice: 120, available: 30, ends: 'Collect by 9:30 PM', area: 'North Campus', tiers: [{ min: 1, price: 120 }, { min: 5, price: 100 }, { min: 10, price: 85 }, { min: 20, price: 70 }] },
-  { id: 'thali', name: 'Homestyle Veg Thali', restaurant: "Amma's Kitchen", image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80', category: 'Veg', original: 160, individualPrice: 110, available: 24, ends: 'Collect by 8:45 PM', area: 'North Campus', tiers: [{ min: 1, price: 110 }, { min: 5, price: 95 }, { min: 10, price: 80 }, { min: 20, price: 65 }] },
-  { id: 'pizza', name: 'Classic Margherita', restaurant: 'Campus Oven', image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80', category: 'Veg', original: 220, individualPrice: 150, available: 16, ends: 'Collect by 10 PM', area: 'Engineering Gate', tiers: [{ min: 1, price: 150 }, { min: 5, price: 130 }, { min: 10, price: 110 }, { min: 20, price: 90 }] },
-  { id: 'dosa', name: 'Masala Dosa Box', restaurant: 'Dosa Corner', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80', category: 'Veg', original: 130, individualPrice: 90, available: 20, ends: 'Collect by 9 PM', area: 'Library Road', tiers: [{ min: 1, price: 90 }, { min: 5, price: 75 }, { min: 10, price: 60 }, { min: 20, price: 50 }] },
-  { id: 'paneer-butter-masala', name: 'Paneer Butter Masala', restaurant: 'Punjab Junction', image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85', category: 'Veg', original: 190, individualPrice: 145, available: 18, ends: 'Collect by 9:15 PM', area: 'North Campus', tiers: [{ min: 1, price: 145 }, { min: 5, price: 125 }, { min: 10, price: 110 }, { min: 20, price: 95 }] },
-  { id: 'veg-jalfrezi', name: 'Vegetable Jalfrezi', restaurant: 'Green Chilli', image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=85', category: 'Veg', original: 170, individualPrice: 125, available: 16, ends: 'Collect by 9:20 PM', area: 'North Campus', tiers: [{ min: 1, price: 125 }, { min: 5, price: 110 }, { min: 10, price: 95 }, { min: 20, price: 80 }] },
-  { id: 'crispy-samosas', name: 'Crispy Samosas', restaurant: 'Chaat Street', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85', category: 'Veg', original: 90, individualPrice: 65, available: 24, ends: 'Collect by 8:30 PM', area: 'Library Road', tiers: [{ min: 1, price: 65 }, { min: 5, price: 55 }, { min: 10, price: 45 }, { min: 20, price: 35 }] }
+  { id: 'biryani', name: 'Dum Biryani Feast', restaurant: 'The Spice Route', image: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=900&q=80', category: 'Non-veg', original: 180, individualPrice: 120, available: 30, ends: 'Collect by 9:30 PM', area: 'Anna University, Chennai', tiers: [{ min: 1, price: 120 }, { min: 5, price: 100 }, { min: 10, price: 85 }, { min: 20, price: 70 }] },
+  { id: 'thali', name: 'Homestyle Veg Thali', restaurant: "Amma's Kitchen", image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80', category: 'Veg', original: 160, individualPrice: 110, available: 24, ends: 'Collect by 8:45 PM', area: 'Anna University, Chennai', tiers: [{ min: 1, price: 110 }, { min: 5, price: 95 }, { min: 10, price: 80 }, { min: 20, price: 65 }] },
+  { id: 'pizza', name: 'Classic Margherita', restaurant: 'Campus Oven', image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80', category: 'Veg', original: 220, individualPrice: 150, available: 16, ends: 'Collect by 10 PM', area: 'Anna University, Chennai', tiers: [{ min: 1, price: 150 }, { min: 5, price: 130 }, { min: 10, price: 110 }, { min: 20, price: 90 }] },
+  { id: 'dosa', name: 'Masala Dosa Box', restaurant: 'Dosa Corner', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80', category: 'Veg', original: 130, individualPrice: 90, available: 20, ends: 'Collect by 9 PM', area: 'Anna University, Chennai', tiers: [{ min: 1, price: 90 }, { min: 5, price: 75 }, { min: 10, price: 60 }, { min: 20, price: 50 }] },
+  { id: 'paneer-butter-masala', name: 'Paneer Butter Masala', restaurant: 'Punjab Junction', image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85', category: 'Veg', original: 190, individualPrice: 145, available: 18, ends: 'Collect by 9:15 PM', area: 'Anna University, Chennai', tiers: [{ min: 1, price: 145 }, { min: 5, price: 125 }, { min: 10, price: 110 }, { min: 20, price: 95 }] },
+  { id: 'veg-jalfrezi', name: 'Vegetable Jalfrezi', restaurant: 'Green Chilli', image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=85', category: 'Veg', original: 170, individualPrice: 125, available: 16, ends: 'Collect by 9:20 PM', area: 'Anna University, Chennai', tiers: [{ min: 1, price: 125 }, { min: 5, price: 110 }, { min: 10, price: 95 }, { min: 20, price: 80 }] },
+  { id: 'crispy-samosas', name: 'Crispy Samosas', restaurant: 'Chaat Street', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85', category: 'Veg', original: 90, individualPrice: 65, available: 24, ends: 'Collect by 8:30 PM', area: 'Anna University, Chennai', tiers: [{ min: 1, price: 65 }, { min: 5, price: 55 }, { min: 10, price: 45 }, { min: 20, price: 35 }] }
 ];
 const initialSessions = [
-  { id: 's1', title: 'First-Year Food Buddies', restaurant: 'Café Mocha, University Road', cuisine: 'Any cuisine', budget: 180, time: 'Today · 7:30 PM', date: 'Today · 7:30 PM', people: 3, capacity: 6, tag: 'New here? Join us!', emoji: '👋', members: ['Aarav', 'Priya', 'Ishita'], memberIds: [], host: 'Aarav', hostId: null, department: 'Computer Science', interests: ['movies', 'music', 'travel'], status: 'open', waitlist: [], waitlistIds: [] },
-  { id: 's2', title: 'South Indian comfort food', restaurant: 'Dosa Corner, Library Road', cuisine: 'South Indian', budget: 120, time: 'Today · 8:00 PM', date: 'Today · 8:00 PM', people: 4, capacity: 6, tag: 'Easygoing dinner', emoji: '🥞', members: ['Riya', 'Kabir', 'Dev', 'Ananya'], memberIds: [], host: 'Riya', hostId: null, department: 'Mechanical', interests: ['food', 'cricket', 'coding'], status: 'open', waitlist: [], waitlistIds: [] },
-  { id: 's3', title: 'Budget dinner crew', restaurant: "Amma's Kitchen, North Campus", cuisine: 'North Indian', budget: 100, time: 'Today · 8:30 PM', date: 'Today · 8:30 PM', people: 2, capacity: 5, tag: 'Under ₹100', emoji: '🍲', members: ['Neha', 'Arjun'], memberIds: [], host: 'Neha', hostId: null, department: 'Civil', interests: ['books', 'hiking'], status: 'open', waitlist: [], waitlistIds: [] },
-  { id: 's4', title: 'Pizza & new friends', restaurant: 'Campus Oven, Engineering Gate', cuisine: 'Italian', budget: 250, time: 'Tomorrow · 7:00 PM', date: 'Tomorrow · 7:00 PM', people: 2, capacity: 4, tag: 'First meet-up', emoji: '🍕', members: ['Sana', 'Vikram'], memberIds: [], host: 'Sana', hostId: null, department: 'Electronics', interests: ['gaming', 'music', 'art'], status: 'open', waitlist: [], waitlistIds: [] }
+  { id: 's1', title: 'First-Year Food Buddies', restaurant: 'CafÃ© Mocha, Anna University', cuisine: 'Any cuisine', budget: 180, time: 'Today Â· 7:30 PM', date: 'Today Â· 7:30 PM', people: 3, capacity: 6, tag: 'New here? Join us!', emoji: 'ðŸ‘‹', members: ['Aarav', 'Priya', 'Ishita'], memberIds: [], host: 'Aarav', hostId: null, department: 'Computer Science', interests: ['movies', 'music', 'travel'], status: 'open', waitlist: [], waitlistIds: [] },
+  { id: 's2', title: 'South Indian comfort food', restaurant: 'Dosa Corner, Anna University, Chennai', cuisine: 'South Indian', budget: 120, time: 'Today Â· 8:00 PM', date: 'Today Â· 8:00 PM', people: 4, capacity: 6, tag: 'Easygoing dinner', emoji: 'ðŸ¥ž', members: ['Riya', 'Kabir', 'Dev', 'Ananya'], memberIds: [], host: 'Riya', hostId: null, department: 'Mechanical', interests: ['food', 'cricket', 'coding'], status: 'open', waitlist: [], waitlistIds: [] },
+  { id: 's3', title: 'Budget dinner crew', restaurant: "Amma's Kitchen, Anna University, Chennai", cuisine: 'North Indian', budget: 100, time: 'Today Â· 8:30 PM', date: 'Today Â· 8:30 PM', people: 2, capacity: 5, tag: 'Under â‚¹100', emoji: 'ðŸ²', members: ['Neha', 'Arjun'], memberIds: [], host: 'Neha', hostId: null, department: 'Civil', interests: ['books', 'hiking'], status: 'open', waitlist: [], waitlistIds: [] },
+  { id: 's4', title: 'Pizza & new friends', restaurant: 'Campus Oven, Anna University, Chennai', cuisine: 'Italian', budget: 250, time: 'Tomorrow Â· 7:00 PM', date: 'Tomorrow Â· 7:00 PM', people: 2, capacity: 4, tag: 'First meet-up', emoji: 'ðŸ•', members: ['Sana', 'Vikram'], memberIds: [], host: 'Sana', hostId: null, department: 'Electronics', interests: ['gaming', 'music', 'art'], status: 'open', waitlist: [], waitlistIds: [] }
 ];
 
 async function auth(req, res, next) {
@@ -89,6 +95,29 @@ async function auth(req, res, next) {
 }
 
 app.get('/api/health', (req, res) => res.json({ ok: true, mode: 'demo' }));
+
+// Compatibility endpoints now use the live IndiaRestros restaurant catalogue.
+app.get('/api/nearby/restaurants', auth, async (req, res, next) => {
+  try {
+    const data = await indiaRestrosRequest('/restaurants', { lat: 13.0100, lon: 80.2350, radius_m: 3000, limit: 30 });
+    const rows = (() => {
+      if (Array.isArray(data)) return data;
+      for (const key of ['restaurants', 'hits', 'results', 'data']) {
+        if (Array.isArray(data?.[key])) return data[key];
+        if (data?.[key] && typeof data[key] === 'object') {
+          for (const nestedKey of ['restaurants', 'hits', 'results', 'items']) if (Array.isArray(data[key][nestedKey])) return data[key][nestedKey];
+        }
+      }
+      return [];
+    })();
+    res.json(rows.map(hit => {
+      const item = hit?.restaurant || hit;
+      return { ...item, id: String(item.id ?? item.restaurant_id ?? ''), cuisine: Array.isArray(item.cuisines) ? item.cuisines.join(', ') : item.cuisine || '', area: item.locality || item.area || item.city || 'Chennai', areaName: item.locality || item.area || item.city || 'Chennai', sourceType: 'indiarestros' };
+    }).filter(item => item.id));
+  } catch (e) { next(e); }
+});
+app.get('/api/nearby/surplus', auth, (req, res) => res.json([]));
+
 app.post('/api/auth/register', async (req, res, next) => {
   try {
     const name = clean(req.body?.name), email = clean(req.body?.email).toLowerCase(), password = req.body?.password;
@@ -159,6 +188,9 @@ app.use('/api/batchbite/swiggy', auth, createSwiggyBatchbiteRouter({
   foodDiscovery,
   logger: swiggyLogger
 }));
+app.use('/api/restaurant/auth', createRestaurantRepresentativeAuthRouter());
+app.use('/api/restaurant', createRestaurantRepresentativeRouter());
+app.use('/api/batchbite/surplus', auth, createBatchbiteSurplusRouter());
 app.use('/api/batchbite', auth, batchbiteRouter);
 app.use('/api/smart-meals', auth, createSmartMealRouter({
   getAvailableMeals: offerAvailability,
@@ -188,8 +220,12 @@ app.use('/api/swiggy', auth, createSwiggyRouter({
   foodDiscovery
 }));
 app.use('/api', auth);
+app.use('/api/indiarestros', indiaRestrosRouter);
+app.use('/api/batchbite/indiarestros', createIndiaRestrosBatchbiteRouter());
 
-app.get('/api/offers', async (req, res, next) => { try { res.json(await offerAvailability()); } catch (error) { next(error); } });
+app.get('/api/offers', async (req, res, next) => {
+  try { res.json(await offerAvailability()); } catch (error) { next(error); }
+});
 function readNonNegativeInteger(value, fallback) {
   if (value === undefined) return fallback;
   const parsed = Number(value);
@@ -329,7 +365,10 @@ app.get('/api/recommendations', async (req, res, next) => {
     const budget = req.query.budget === undefined ? student.budget || 150 : Number(req.query.budget), preference = req.query.preference || student.preference || 'Any';
     if (!Number.isFinite(budget) || budget < 1 || budget > 100000) return fail(res, 400, 'Budget must be between 1 and 100000.');
     if (!['Veg', 'Non-veg', 'Any'].includes(preference)) return fail(res, 400, 'Choose a valid food preference.');
-    res.json((await offerAvailability()).filter(o => (preference === 'Any' || o.category === preference) && o.tiers[0].price <= budget).map(offer => ({ offer, reason: `Matches your ${preference.toLowerCase()} preference and ₹${budget} budget.` })));
+    const liveOffers = await offerAvailability();
+    res.json(liveOffers
+      .filter(item => (preference === 'Any' || item.category === preference) && item.individualPrice <= budget)
+      .map(item => ({ offer: item, reason: `${item.restaurant} · ₹${item.individualPrice} per meal.` })));
   } catch (error) { next(error); }
 });
 app.use('/api', batchbiteRouter);
@@ -340,7 +379,9 @@ app.post('/api/groups/:id/confirm', async (req, res, next) => {
       if (!group) return { error: [404, 'Group not found.'] };
       if (group.organizerId !== req.user.id) return { error: [403, 'Only the organizer can finalize this group.'] };
       if (group.status !== 'Open') return { error: [409, 'This group is no longer open.'] };
-      const meal = offers.find(item => item.id === group.offerId), quantity = group.members.reduce((sum, member) => sum + member.quantity, 0);
+      const meal = offers.find(item => item.id === group.offerId);
+      if (!meal) return { error: [404, 'Offer not found.'] };
+      const quantity = group.members.reduce((sum, member) => sum + member.quantity, 0);
       if (quantity > meal.available - inventoryUsed(db, meal.id, group.id)) return { error: [409, 'Order exceeds available inventory.'] };
       group.status = 'Payment Pending'; group.finalQuantity = quantity; group.finalPrice = [...meal.tiers].reverse().find(item => quantity >= item.min).price;
       group.finalisedAt = new Date().toISOString(); group.members.forEach(member => { member.amount = member.quantity * group.finalPrice; member.paymentStatus = 'Pending'; });
@@ -352,7 +393,7 @@ app.post('/api/groups/:id/confirm', async (req, res, next) => {
 });
 app.patch('/api/orders/:id/status', async (req, res, next) => {
   try {
-    const statuses = ['confirmed · simulated', 'preparing · simulated', 'ready for collection · simulated', 'collected · simulated'];
+    const statuses = ['confirmed Â· simulated', 'preparing Â· simulated', 'ready for collection Â· simulated', 'collected Â· simulated'];
     const requested = clean(req.body?.status).toLowerCase();
     if (!statuses.includes(requested)) return fail(res, 400, 'Invalid simulated order status.');
     const result = await transact(db => {
@@ -615,7 +656,7 @@ app.post('/api/sessions', async (req, res, next) => {
     } = req.body || {};
     const cap = Number(capacity), amount = Number(budget);
     if (clean(title).length < 3 || clean(title).length > 100 || clean(restaurant).length < 3 || clean(restaurant).length > 150) return fail(res, 400, 'Enter a table title and public restaurant.');
-    if (!Number.isInteger(cap) || cap < 2 || cap > 12 || !Number.isFinite(amount) || amount < 1 || amount > 100000) return fail(res, 400, 'Choose a table size of 2–12 and a valid budget.');
+    if (!Number.isInteger(cap) || cap < 2 || cap > 12 || !Number.isFinite(amount) || amount < 1 || amount > 100000) return fail(res, 400, 'Choose a table size of 2â€“12 and a valid budget.');
     const source = providerType === undefined ? 'manual' : providerType;
     if (!['manual', 'swiggy'].includes(source)) return fail(res, 400, 'Choose a supported restaurant source.');
 
@@ -682,7 +723,7 @@ app.post('/api/sessions', async (req, res, next) => {
       department: clean(department).slice(0, 80),
       interests: Array.isArray(interests) ? interests.filter(x => typeof x === 'string').slice(0, 20) : [],
       tag: clean(tag).slice(0, 80) || 'New table',
-      emoji: '🍽️',
+      emoji: 'ðŸ½ï¸',
       status: 'open',
       waitlist: [],
       waitlistIds: [],
@@ -792,6 +833,6 @@ app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   if (err instanceof SyntaxError && 'body' in err) return fail(res, 400, 'Request body must be valid JSON.');
   console.error('Request failed:', err.message);
-  res.status(500).json({ error: 'Something went wrong. Please try again.' });
+  res.status(Number.isInteger(err.status) ? err.status : 500).json({ error: err.status ? err.message : 'Something went wrong. Please try again.' });
 });
 app.listen(port, () => console.log(`CampusBite API listening on http://localhost:${port}`));
