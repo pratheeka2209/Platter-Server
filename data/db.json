@@ -1,0 +1,349 @@
+{
+  "students": [
+    {
+      "id": "st-d65df808-a57a-45d8-85ed-bb0fce629f5f",
+      "name": "Sandhya",
+      "email": "sandhyasakthivel11@gmail.com",
+      "college": "",
+      "year": "1st year",
+      "preference": "Any",
+      "budget": 150,
+      "department": "",
+      "interests": [],
+      "passwordHash": "9246d7292208c2abc23e3eab55671f27c653663270a99f66b5881f30048a019138eb2092b0b492845d2ffb9cbb13367432721c221629fff63eaed6c3e5e8e570",
+      "passwordSalt": "4276ce2d36abe51b76bbf2070f7e2c5e",
+      "createdAt": "2026-12-07T04:44:49.093Z"
+    },
+    {
+      "id": "st-b5a8aaff-4f8c-4ea1-86d4-a593c69c3d24",
+      "name": "Sandhya S",
+      "email": "sandhyasakthivel01@gmail.com",
+      "college": "",
+      "year": "1st year",
+      "preference": "Any",
+      "budget": 150,
+      "department": "",
+      "interests": [],
+      "passwordHash": "3fa13e508f9d91a79c572efa31034b406c9af387b44b7805e34f0261de3593a2ef7518f7c248259aec67da087ab62365b09e0b6ce2289b7bf1c23203bac367b7",
+      "passwordSalt": "88ca5731f1801d677a5cd2e61123b674",
+      "createdAt": "2026-12-07T04:54:30.701Z"
+    },
+    {
+      "id": "st-4643b5b8-d409-4348-bba1-6106bf659503",
+      "name": "Demo User",
+      "email": "student.demo@example.edu",
+      "college": "Campus",
+      "year": "1st year",
+      "preference": "Any",
+      "budget": 150,
+      "department": "",
+      "interests": [],
+      "passwordHash": "de25ac1db11eaecb6022ec112c3a5e8cadc14ce08b7e4b21fd1eff4c89ef2e7401dcc66d0a648c74a8ea497d480c61a8f7b34f2405bc585ac4853942db26bc07",
+      "passwordSalt": "10a39b7bdb33bb64fa6e8d93a7ceb82f",
+      "createdAt": "2026-12-07T16:18:00.826Z"
+    },
+    {
+      "id": "st-9020e691-8cf4-49a9-8aec-8c385647b815",
+      "name": "Sandhya S",
+      "email": "sandhyasakthivel@gmail.com",
+      "college": "",
+      "year": "1st year",
+      "preference": "Any",
+      "budget": 150,
+      "department": "",
+      "interests": [],
+      "passwordHash": "683de74c40ae680d4711be731e8c91e170a28574b2b5642ef890115e387072b5c1845dc822145853af87533a09dee9b1a1879a8143f48ecbadf5a0bd381bcce8",
+      "passwordSalt": "491341887ed4d4da8fbc04f0fb122e21",
+      "createdAt": "2026-12-08T04:13:34.779Z"
+    },
+    {
+      "id": "st-bcdd2571-d8c7-4d49-a63a-0f7db0cda421",
+      "name": "Sandhya S",
+      "email": "sandhya@gmail.com",
+      "college": "NA",
+      "year": "1st year",
+      "preference": "Any",
+      "budget": 150,
+      "department": "",
+      "interests": [],
+      "passwordHash": "469ccf6a69f977c3f905fe328b40b7ebc049d39e8cbf859552d0fb8f0f6b7838538b48bc4f4fe2012055ed5e1b9e59f4bb5bd5bfe2d55732de44cacee965db4b",
+      "passwordSalt": "293b08b38327c069e2ff0a3e0e77bb05",
+      "createdAt": "2026-12-08T05:07:33.531Z"
+    },
+    {
+      "id": "st-c0d2490e-d712-4078-b8d9-75031420ec2f",
+      "name": "Sandhya S",
+      "email": "rahul@gmail.com",
+      "college": "NA",
+      "year": "1st year",
+      "preference": "Any",
+      "budget": 150,
+      "department": "",
+      "interests": [],
+      "passwordHash": "0cb28f224921fa64d517cd84bb68e1834ea5f5fdbb55811b853d4d6c7a5f0209565641abea8f39721339e995ef53bb653fc91ffbe6c59fdd4bff6d03b3923599",
+      "passwordSalt": "03a458bc213ae1d042ec1d141a37a2ca",
+      "createdAt": "2026-12-08T05:13:37.759Z"
+    },
+    {
+      "id": "st-ef32174b-8df5-4791-8847-614abce5aae2",
+      "name": "john",
+      "email": "john@gmail.com",
+      "college": "sk",
+      "year": "1st year",
+      "preference": "Any",
+      "budget": 150,
+      "department": "",
+      "interests": [],
+      "passwordHash": "cfedb01448590908e318246c769eadda27df22ae4478a458a86d436de7e22f828121bd1107919f0561192ec3d9b2f0a2fa4179de15b98bbf7cb48e6e3db5b818",
+      "passwordSalt": "9c616b6bc0b2c9b34be1438396356967",
+      "createdAt": "2026-12-08T09:43:49.239Z"
+    }
+  ],
+  "groups": [
+    {
+      "id": "BB-demo-group-001",
+      "offerId": "biryani",
+      "name": "Aarav's Biryani Crew",
+      "organizer": "Aarav Sharma",
+      "inviteCode": "DEMO01",
+      "status": "Open",
+      "finalPrice": null,
+      "finalQuantity": null,
+      "createdAt": "2026-12-03T08:00:00.000Z",
+      "members": [
+        {
+          "name": "Aarav Sharma",
+          "quantity": 2,
+          "paymentStatus": "Not due",
+          "amount": null,
+          "joinedAt": "2026-12-03T08:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "BB-1796282105251-243",
+      "offerId": "thali",
+      "name": "Aarav's dinner crew",
+      "organizer": "Aarav Sharma",
+      "inviteCode": "K9WICZ",
+      "status": "Open",
+      "finalPrice": null,
+      "finalQuantity": null,
+      "createdAt": "2026-12-03T07:15:05.251Z",
+      "members": [
+        {
+          "name": "Aarav Sharma",
+          "quantity": 1,
+          "paymentStatus": "Not due",
+          "amount": null,
+          "joinedAt": "2026-12-03T07:15:05.251Z"
+        }
+      ]
+    },
+    {
+      "id": "BB-1796282158704-637",
+      "offerId": "thali",
+      "name": "Aarav's dinner crew",
+      "organizer": "Aarav Sharma",
+      "inviteCode": "1YE9PC",
+      "status": "Confirmed",
+      "finalPrice": 110,
+      "finalQuantity": 1,
+      "createdAt": "2026-12-03T07:15:58.704Z",
+      "members": [
+        {
+          "name": "Aarav Sharma",
+          "quantity": 1,
+          "paymentStatus": "Paid · simulated",
+          "amount": 110,
+          "joinedAt": "2026-12-03T07:15:58.704Z",
+          "paidAt": "2026-12-03T07:18:14.081Z"
+        }
+      ],
+      "finalisedAt": "2026-12-03T07:17:53.815Z",
+      "confirmedAt": "2026-12-03T07:18:14.081Z"
+    },
+    {
+      "id": "BB-6eaddfc3-b1f7-4dc9-8bf7-b33487a9715e",
+      "offerId": "thali",
+      "name": "Sandhya's dinner crew",
+      "organizer": "Sandhya S",
+      "organizerId": "st-b5a8aaff-4f8c-4ea1-86d4-a593c69c3d24",
+      "inviteCode": "-YUBHW",
+      "status": "Confirmed",
+      "finalPrice": 110,
+      "finalQuantity": 1,
+      "createdAt": "2026-12-07T14:28:15.535Z",
+      "members": [
+        {
+          "studentId": "st-b5a8aaff-4f8c-4ea1-86d4-a593c69c3d24",
+          "name": "Sandhya S",
+          "quantity": 1,
+          "paymentStatus": "Paid · simulated",
+          "amount": 110,
+          "joinedAt": "2026-12-07T14:28:15.535Z",
+          "paidAt": "2026-12-07T14:28:30.883Z"
+        }
+      ],
+      "finalisedAt": "2026-12-07T14:28:21.793Z",
+      "confirmedAt": "2026-12-07T14:28:30.883Z"
+    }
+  ],
+  "orders": [],
+  "individualOrders": [
+    {
+      "id": "CB179628207008455",
+      "type": "Individual",
+      "offerId": "biryani",
+      "offer": "Dum Biryani Feast",
+      "meal": "Dum Biryani Feast",
+      "restaurant": "The Spice Route",
+      "student": "Aarav Sharma",
+      "quantity": 1,
+      "price": 120,
+      "total": 120,
+      "paymentStatus": "Paid · simulated",
+      "status": "Confirmed · simulated",
+      "createdAt": "2026-12-03T07:14:30.084Z"
+    },
+    {
+      "id": "CB179628209609959",
+      "type": "Individual",
+      "offerId": "biryani",
+      "offer": "Dum Biryani Feast",
+      "meal": "Dum Biryani Feast",
+      "restaurant": "The Spice Route",
+      "student": "Aarav Sharma",
+      "quantity": 1,
+      "price": 120,
+      "total": 120,
+      "paymentStatus": "Paid · simulated",
+      "status": "Confirmed · simulated",
+      "createdAt": "2026-12-03T07:14:56.099Z"
+    }
+  ],
+  "groupOrders": [
+    {
+      "id": "BB-1796282158704-637-AaravSharma",
+      "type": "Group",
+      "groupId": "BB-1796282158704-637",
+      "group": "Aarav's dinner crew",
+      "offerId": "thali",
+      "offer": "Homestyle Veg Thali",
+      "meal": "Homestyle Veg Thali",
+      "restaurant": "Amma’s Kitchen",
+      "student": "Aarav Sharma",
+      "quantity": 1,
+      "price": 110,
+      "total": 110,
+      "paymentStatus": "Paid · simulated",
+      "status": "Confirmed · simulated",
+      "createdAt": "2026-12-03T07:18:14.081Z"
+    },
+    {
+      "id": "BB-6eaddfc3-b1f7-4dc9-8bf7-b33487a9715e-st-b5a8aaff-4f8c-4ea1-86d4-a593c69c3d24",
+      "type": "Group",
+      "groupId": "BB-6eaddfc3-b1f7-4dc9-8bf7-b33487a9715e",
+      "group": "Sandhya's dinner crew",
+      "offerId": "thali",
+      "offer": "Homestyle Veg Thali",
+      "meal": "Homestyle Veg Thali",
+      "restaurant": "Amma's Kitchen",
+      "student": "Sandhya S",
+      "studentId": "st-b5a8aaff-4f8c-4ea1-86d4-a593c69c3d24",
+      "quantity": 1,
+      "price": 110,
+      "total": 110,
+      "paymentStatus": "Paid · simulated",
+      "status": "Confirmed · simulated",
+      "createdAt": "2026-12-07T14:28:30.883Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "s2",
+      "title": "South Indian comfort food",
+      "restaurant": "Dosa Corner, Library Road",
+      "cuisine": "South Indian",
+      "budget": 120,
+      "time": "Today · 8:00 PM",
+      "people": 5,
+      "capacity": 6,
+      "tag": "Easygoing dinner",
+      "emoji": "🥞",
+      "members": [
+        "Riya",
+        "Kabir",
+        "Dev",
+        "Ananya",
+        "Aarav Sharma"
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Budget dinner crew",
+      "restaurant": "Amma's Kitchen, North Campus",
+      "cuisine": "North Indian",
+      "budget": 100,
+      "time": "Today · 8:30 PM",
+      "date": "Today · 8:30 PM",
+      "people": 3,
+      "capacity": 5,
+      "tag": "Under ₹100",
+      "emoji": "🍲",
+      "members": [
+        "Neha",
+        "Arjun",
+        "Aarav Sharma"
+      ],
+      "host": "Neha",
+      "department": "Civil",
+      "interests": [
+        "books",
+        "hiking"
+      ],
+      "status": "open",
+      "waitlist": [],
+      "memberIds": [
+        null,
+        null,
+        null
+      ],
+      "waitlistIds": []
+    }
+  ],
+  "authSessions": [
+    {
+      "tokenHash": "29a98b834de233c73732a45d2dc636204bac2dbb48f56baa2cdc2f6eaf5878b0",
+      "studentId": "st-d65df808-a57a-45d8-85ed-bb0fce629f5f",
+      "expiresAt": 1799210689099
+    },
+    {
+      "tokenHash": "3eb99b3a0ed763984e28ca3c8f54d93c834c692d1c7eec50581c4a07921c7acc",
+      "studentId": "st-4643b5b8-d409-4348-bba1-6106bf659503",
+      "expiresAt": 1799252280831
+    },
+    {
+      "tokenHash": "206deeeefc8564c5ca13d6d7d82870ebd7167950deab2040b3cc28d9ffa10f5f",
+      "studentId": "st-c0d2490e-d712-4078-b8d9-75031420ec2f",
+      "expiresAt": 1799298817763
+    },
+    {
+      "tokenHash": "1969ea5f01633554f2f9111e8fe583c5feaa49add77d437c8ff732cf8bc4adbe",
+      "studentId": "st-ef32174b-8df5-4791-8847-614abce5aae2",
+      "expiresAt": 1799315029254
+    }
+  ],
+  "favorites": [],
+  "connections": [],
+  "idempotency": [
+    {
+      "ownerId": "st-b5a8aaff-4f8c-4ea1-86d4-a593c69c3d24",
+      "scope": "group-create",
+      "key": "f3ef1922-4a04-4231-b489-46f4c2b816e5",
+      "fingerprint": "b478701210183e7b4ea267e895e13a0418993019a9cf6f406faba092ef0790c1",
+      "resourceId": "BB-6eaddfc3-b1f7-4dc9-8bf7-b33487a9715e",
+      "createdAt": 1796653695535
+    }
+  ]
+}

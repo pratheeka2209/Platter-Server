@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
   "name": "campusbite",
   "version": "1.0.0",
@@ -5,3 +6,6 @@
   "scripts": { "dev": "concurrently -k \"npm:server\" \"npm:client\"", "client": "npm --prefix client run dev", "server": "npm --prefix server run dev", "build": "npm --prefix client run build", "start": "npm --prefix server start" },
   "devDependencies": { "concurrently": "^9.1.2" }
 }
+=======
+{"name":"campusbite-api","version":"1.0.0","type":"module","engines":{"node":">=20.19.0"},"scripts":{"dev":"node --watch index.js","start":"node index.js","test":"node --test","migrate:dry-run":"node scripts/migrateJsonToMongo.js --dry-run","migrate:apply":"node scripts/migrateJsonToMongo.js --apply"},"dependencies":{"@modelcontextprotocol/sdk":"1.32.2","cors":"^2.8.5","dotenv":"^16.4.7","express":"^4.21.2","mongodb":"^7.10.0","zod":"4.6.7"}}
+>>>>>>> 8404fad9de7b3dbcf8d8437cd6b8655e36a19937
