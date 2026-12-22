@@ -1,0 +1,149 @@
+.bb-orders-provider {
+  margin-bottom: 36px;
+}
+
+.bb-orders-provider-heading {
+  margin: 0 0 14px;
+}
+
+.bb-orders-provider-heading h2,
+.swiggy-orders-heading h2 {
+  margin: 7px 0 0;
+  color: #29221e;
+  font: 800 21px Manrope, sans-serif;
+}
+
+.swiggy-orders-section {
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid #eee5dc;
+}
+
+.swiggy-orders-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 15px;
+}
+
+.swiggy-orders-mock-notice {
+  margin: 0 0 14px;
+  padding: 11px 13px;
+  border: 1px solid #f1dfbf;
+  border-radius: 10px;
+  background: #fff9ed;
+  color: #79541b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.swiggy-orders-source {
+  margin: 0 0 14px;
+  color: #68635d;
+  font-size: 11px;
+}
+
+.swiggy-order {
+  align-items: flex-start;
+}
+
+.swiggy-order .bb-order-main small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.swiggy-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.swiggy-order-panel {
+  margin: -2px 0 12px 50px;
+  padding: 16px;
+  border: 1px solid #eee5dc;
+  border-radius: 12px;
+  background: #fffaf5;
+  color: #524a43;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.swiggy-order-panel h3 {
+  margin: 0 0 10px;
+  color: #29221e;
+  font: 700 14px Manrope, sans-serif;
+}
+
+.swiggy-order-panel p {
+  margin: 7px 0;
+}
+
+.swiggy-order-panel .swiggy-order-restaurant {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+}
+
+.swiggy-order-panel .swiggy-order-muted {
+  color: #777069;
+}
+
+.swiggy-order-panel ul {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 12px 0;
+  border-top: 1px solid #eee5dc;
+  border-bottom: 1px solid #eee5dc;
+  list-style: none;
+}
+
+.swiggy-order-panel li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.swiggy-order-total {
+  color: #29221e;
+  font-weight: 800;
+}
+
+.swiggy-order-panel .bb-outline {
+  margin-top: 10px;
+}
+
+.swiggy-orders-error p {
+  margin: 10px auto 14px;
+  max-width: 520px;
+}
+
+@media (max-width: 620px) {
+  .swiggy-orders-heading {
+    align-items: flex-start;
+  }
+
+  .swiggy-order {
+    flex-wrap: wrap;
+  }
+
+  .swiggy-order-main {
+    min-width: calc(100% - 55px);
+  }
+
+  .swiggy-order-actions {
+    width: 100%;
+    margin-left: 50px;
+  }
+
+  .swiggy-order-panel {
+    margin-left: 0;
+    padding: 13px;
+  }
+}

@@ -1,0 +1,1 @@
+import React from 'react';import{createRoot}from'react-dom/client';import App from'./App.jsx';import'./style.css';import'./visual-polish.css';import'./experience.css';import'./restaurant-browser.css';createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);

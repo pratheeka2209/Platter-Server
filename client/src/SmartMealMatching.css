@@ -1,0 +1,52 @@
+.smart-meal-page{max-width:1180px;margin:0 auto}
+.smart-meal-heading{padding:10px 0 24px}
+.smart-meal-heading .section-kicker{display:flex;align-items:center;gap:7px;color:#c95708}
+.smart-meal-heading h1{margin:12px 0 8px;font-size:clamp(30px,4vw,42px);letter-spacing:-1.3px;color:#27211d}
+.smart-meal-heading p{max-width:650px;color:#716960;font-size:14px;line-height:1.7}
+.smart-meal-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:24px;border:1px solid #efe6dd;border-radius:20px;background:#fff;box-shadow:0 8px 26px #3e28120a}
+.smart-meal-form label{display:flex;flex-direction:column;gap:7px;color:#3d4152;font-size:12px;font-weight:650}
+.smart-meal-form select,.smart-meal-form input{width:100%;height:44px;padding:0 12px;border:1px solid #e8dfd6;border-radius:10px;outline-color:#fc8019;background:#fff;color:#27211d;font-size:13px}
+.smart-meal-form select:focus,.smart-meal-form input:focus{border-color:#fc8019}
+.smart-meal-submit{align-self:end;min-height:44px;justify-content:center;gap:8px}
+.smart-meal-error,.smart-meal-notice,.smart-meal-status{margin:16px 0 0;padding:13px 16px;border-radius:12px;font-size:13px;line-height:1.6}
+.smart-meal-error{border:1px solid #f1c7c1;background:#fff5f3;color:#9e3327}
+.smart-meal-notice{border:1px solid #f1dfbf;background:#fff9ed;color:#79541b}
+.smart-meal-status{color:#716960}
+.smart-meal-results{margin-top:34px}
+.smart-meal-results-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.smart-meal-results-heading h2{margin:7px 0 0;color:#27211d;font-size:23px}
+.smart-meal-results-heading>span{padding:7px 11px;border-radius:20px;background:#fff1e5;color:#a94a0a;font-size:11px;font-weight:700}
+.smart-meal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.smart-meal-card{overflow:hidden;border:1px solid #efe6dd;border-radius:18px;background:#fff;box-shadow:0 8px 24px #3e28120a}
+.smart-meal-image{position:relative;height:190px;background:#f5eee7}
+.smart-meal-image img{width:100%;height:100%;object-fit:cover}
+.smart-meal-image-placeholder{display:grid;width:100%;height:100%;place-items:center;font-size:42px}
+.smart-meal-score{position:absolute;top:12px;right:12px;padding:7px 10px;border:1px solid #fff9;border-radius:18px;background:#fffdf4eF;color:#8c490f;font-size:11px;font-weight:800}
+.smart-meal-card-content{padding:16px}
+.smart-meal-restaurant{display:flex;align-items:center;gap:4px;color:#82766c;font-size:11px}
+.smart-meal-card h3{margin:8px 0 12px;color:#27211d;font-size:17px}
+.smart-meal-price-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.smart-meal-price-line strong{color:#27211d;font-size:20px}
+.smart-meal-price-line del{color:#958a80;font-size:12px}
+.smart-meal-discount{display:inline-flex;align-items:center;gap:3px;padding:5px 7px;border-radius:10px;background:#edf7ed;color:#397342;font-size:10px;font-weight:700}
+.smart-meal-stock{margin:8px 0 14px;color:#6b6b64;font-size:11px}
+.smart-meal-reasons{padding-top:12px;border-top:1px solid #f0e7de}
+.smart-meal-reasons>b{color:#44382e;font-size:11px}
+.smart-meal-reasons ul{margin:7px 0 0;padding-left:17px;color:#665c53;font-size:11px;line-height:1.7}
+.smart-meal-reasons small{display:flex;align-items:center;gap:4px;margin-top:7px;color:#8a6a37;font-size:10px;line-height:1.5}
+.smart-meal-empty{margin-top:28px;padding:42px 20px;border:1px dashed #e6d9cd;border-radius:18px;background:#fffaf5;text-align:center}
+.smart-meal-empty>span{font-size:32px}
+.smart-meal-empty h2{margin:10px 0 6px;color:#27211d;font-size:21px}
+.smart-meal-empty p{margin:0 auto;max-width:460px;color:#716960;font-size:13px;line-height:1.6}
+.smart-meal-provider-label{display:inline-flex;margin-bottom:8px;color:#a45017;font-size:9px;font-weight:800;letter-spacing:.7px}
+.smart-meal-source-note{margin:8px 0 14px;color:#716960;font-size:11px;line-height:1.6}
+.swiggy-meal-results{padding-top:22px;border-top:1px solid #eee4da}
+.swiggy-restaurant-card .smart-meal-stock{margin:6px 0;color:#716960;line-height:1.5}
+.smart-meal-actions{display:flex;align-items:center;gap:8px;margin-top:12px}
+.smart-meal-actions .btn-primary{min-height:40px;padding:10px 13px;font-size:11px}
+.smart-meal-favorite{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 11px;border:1px solid #eddfd3;border-radius:10px;background:#fff;color:#6b625b;font-size:11px;font-weight:700;cursor:pointer}
+.smart-meal-favorite.saved,.smart-meal-favorite:hover{border-color:#f1c2a0;background:#fff6ee;color:#d4590b}
+.swiggy-dish-heading{margin-top:30px}
+.swiggy-dish-card .smart-meal-favorite{width:100%;margin-top:12px}
+@media(max-width:850px){.smart-meal-form{grid-template-columns:repeat(2,minmax(0,1fr))}.smart-meal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.smart-meal-form{grid-template-columns:1fr;padding:18px;gap:13px}.smart-meal-grid{grid-template-columns:1fr}.smart-meal-image{height:210px}.smart-meal-results-heading{align-items:flex-start;flex-direction:column;gap:9px}.smart-meal-heading{padding-top:0}.smart-meal-heading h1{font-size:30px}}
